@@ -1,0 +1,19 @@
+services:
+  companion:
+    build: .
+    ports:
+      - "127.0.0.1:5202:5202"
+      - "127.0.0.1:5203:5203"
+      - "127.0.0.1:8202:8202"
+    volumes:
+      - companion-data:/app/.data
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8202
+      - WEB_PORT=5202
+      - ADMIN_PORT=5203
+      - COMPANION_DATA_DIR=/app/.data
+    restart: unless-stopped
+
+volumes:
+  companion-data:

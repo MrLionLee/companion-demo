@@ -1,0 +1,30 @@
+[project]
+name = "companion-demo"
+version = "0.1.0"
+description = "AI Companion Web Demo: natural multi-bubble chat, durable structured memory, Volcengine ASR/TTS voice conversation, and hotword/meta-driven photo & video sharing."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "edge-tts>=7.0.0,<8",
+  "fastapi>=0.115.0,<1",
+  "httpx[socks]>=0.28.1,<1",
+  "litellm>=1.80.0,<2",
+  "pillow>=11.0.0,<14",
+  "pydantic>=2.10.0,<3",
+  "python-multipart>=0.0.18,<1",
+  "python-socks[asyncio]>=2.4.0,<3",
+  "uvicorn[standard]>=0.34.0,<1",
+  "websockets>=14.0,<16",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0,<9",
+]
+
+[build-system]
+requires = ["hatchling>=1.25.0,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/companion_app", "src/agent_harness"]

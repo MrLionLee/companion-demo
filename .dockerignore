@@ -1,0 +1,12 @@
+.git/
+.venv/
+node_modules/
+dist/
+.data/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.DS_Store
+.env
+tests/
