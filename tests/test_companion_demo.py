@@ -770,13 +770,16 @@ def test_public_web_only_subpath_and_external_auth_gate(
         assert ok_login.status_code == 200
         assert "__Secure-companion-session=" in ok_login.headers.get("set-cookie", "")
 
-        # 5. Authenticated bootstrap succeeds with redacted settings & public_web_only=True
+        # 5. Authenticated bootstrap + static /media & /assets mounts succeed under subpath
         boot = client.get("/companion/api/bootstrap")
         assert boot.status_code == 200
         payload = boot.json()
         assert payload["public_web_only"] is True
         assert payload["auth_user"]["username"] == "reviewer"
         assert payload["settings"]["llm"]["base_url"] == ""
+        seed_img = client.get("/companion/media/dinner_tomato_beef.jpg")
+        assert seed_img.status_code == 200
+        assert seed_img.headers["content-type"].startswith("image/")
 
         # Persona patch in public_web_only only updates receive_mode, ignoring prompt tampering
         patched = client.patch(

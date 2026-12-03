@@ -179,12 +179,11 @@ class _StripBasePathMiddleware:
         if self.base_path and scope.get("type") in {"http", "websocket"}:
             path = str(scope.get("path") or "")
             if path == self.base_path:
-                scope = {**scope, "path": "/", "root_path": self.base_path}
+                scope = {**scope, "path": "/"}
             elif path.startswith(self.base_path + "/"):
                 scope = {
                     **scope,
                     "path": path[len(self.base_path) :] or "/",
-                    "root_path": self.base_path,
                 }
         await self.app(scope, receive, send)
 
