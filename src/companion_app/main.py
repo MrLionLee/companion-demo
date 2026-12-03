@@ -73,7 +73,17 @@ from .volc_voice import (
 )
 from .wiki_memory import PersonalWikiMemory
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
+def _resolve_app_root() -> Path:
+    env_root = (os.getenv("COMPANION_APP_ROOT") or "").strip()
+    if env_root:
+        return Path(env_root).resolve()
+    pkg_parent = Path(__file__).resolve().parents[2]
+    if (pkg_parent / "assets" / "seed_media").is_dir() or (pkg_parent / "dist").is_dir():
+        return pkg_parent
+    return Path.cwd().resolve()
+
+
+ROOT_DIR = _resolve_app_root()
 MAX_MEDIA_UPLOAD_BYTES = 35 * 1024 * 1024  # 35 MB
 
 ALLOWED_PHOTO_MIMES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}

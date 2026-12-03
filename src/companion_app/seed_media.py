@@ -2,14 +2,27 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 from typing import Any
 
 from .database import CompanionDatabase
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
-SEED_ASSET_DIR = ROOT_DIR / "assets" / "seed_media"
+
+def _resolve_seed_dir() -> Path:
+    env_root = (os.getenv("COMPANION_APP_ROOT") or "").strip()
+    if env_root:
+        candidate = Path(env_root).resolve() / "assets" / "seed_media"
+        if candidate.is_dir():
+            return candidate
+    pkg_parent = Path(__file__).resolve().parents[2] / "assets" / "seed_media"
+    if pkg_parent.is_dir():
+        return pkg_parent
+    return Path.cwd().resolve() / "assets" / "seed_media"
+
+
+SEED_ASSET_DIR = _resolve_seed_dir()
 
 BUILTIN_PRESET_QA_KB: list[dict[str, Any]] = [
     {
